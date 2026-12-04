@@ -14,12 +14,12 @@ typedef enum {
 } Key;
 
 Window *window_create(int width, int height, const char *title);
-void window_destroy(Window *w);
+void window_destroy(Window *window);
 
-bool window_should_close(const Window *w);
-void window_request_close(Window *w);
+bool window_should_close(const Window *window);
+void window_request_close(Window *window);
 void window_poll_events(void);
-void window_swap_buffers(Window *w);
+void window_swap_buffers(Window *window);
 
-void window_framebuffer_size(const Window *w, int *width, int *height);
-bool window_key_down(const Window *w, Key key);
+void window_framebuffer_size(const Window *window, int *width, int *height);
+bool window_key_down(const Window *window, int code);

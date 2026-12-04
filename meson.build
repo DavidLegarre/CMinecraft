@@ -14,7 +14,7 @@ strict = ['-Wshadow', '-Wstrict-prototypes', '-Wmissing-prototypes', '-Wconversi
 
 executable('cmin',
   files('src/main.c',
-        'src/platform/window_glfw.c',
+        'src/platform/window.c',
         'src/renderer/shader.c',
         'src/renderer/mesh.c',
         'src/game/camera.c',
