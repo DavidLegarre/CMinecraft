@@ -22,9 +22,6 @@ static void kill_window(GLFWwindow *window) {
 Window *window_create(int width, int height, const char *title) {
     glfwSetErrorCallback(on_glfw_error);
 
-    if (!glfwInit()) {
-        return NULL;
-    }
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 6);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
@@ -35,6 +32,9 @@ Window *window_create(int width, int height, const char *title) {
 #if defined(__linux__)
     glfwInitHint(GLFW_PLATFORM, GLFW_PLATFORM_X11);
 #endif
+    if (!glfwInit()) {
+        return NULL;
+    }
     GLFWwindow *handle = glfwCreateWindow(width, height, title, NULL, NULL);
     if (handle == NULL) {
         glfwTerminate();
