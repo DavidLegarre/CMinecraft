@@ -1,6 +1,5 @@
 #include "platform/window.h"
-#include "renderer/gl.h"
-#include <GLFW/glfw3.h>
+#include "renderer/shader.h"
 
 int main(void) {
     static const float vertices[] = {
