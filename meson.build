@@ -7,13 +7,14 @@ m   = cc.find_library('m', required: false)
 glfw = dependency('glfw3')
 glew = dependency('glew')
 
-shader_dir = join_paths(meson.current_source_dir(), 'shaders')
+shader_dir = join_paths(meson.current_source_dir(), 'src', 'shaders')
 add_project_arguments('-DSHADER_DIR="@0@"'.format(shader_dir), language: 'c')
 
 strict = ['-Wshadow', '-Wstrict-prototypes', '-Wmissing-prototypes', '-Wconversion']
 
 executable('cmin',
   files('src/main.c',
+        'src/demo.c',
         'src/platform/window.c',
         'src/renderer/shader.c',
         'src/renderer/mesh.c',
