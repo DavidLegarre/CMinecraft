@@ -32,6 +32,7 @@ Window *window_create(int width, int height, const char *title) {
 #if defined(__linux__)
     glfwInitHint(GLFW_PLATFORM, GLFW_PLATFORM_X11);
 #endif
+
     if (!glfwInit()) {
         return NULL;
     }

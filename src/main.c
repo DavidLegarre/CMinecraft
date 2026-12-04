@@ -3,6 +3,10 @@
 #include <GLFW/glfw3.h>
 
 int main(void) {
+    static const float vertices[] = {
+        -0.5f, -0.5f, 0.0f, 0.5f, -0.5f, 0.0f, 0.0f, 0.5f, 0.0f,
+    };
+
     Window *w = window_create(1280, 720, "CMinecraft");
     if (w == NULL)
         return 1;

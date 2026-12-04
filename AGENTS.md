@@ -22,6 +22,7 @@ Follow standard, idiomatic C17 as it would be written on a professional team:
 - Declare variables at their point of use. Initialize them. Avoid undefined behavior (out-of-bounds access, signed overflow, uninitialized reads).
 - Favor small, focused functions and modules over premature abstraction. Don't add layers, interfaces, or frameworks "for later".
 - Match the existing formatting: 4-space indentation, `snake_case` identifiers, braces on the same line.
+- Apply Clean Code principles (small single-purpose functions, intention-revealing names, explicit error handling) with C-specific judgment; goto cleanup for error paths is idiomatic.
 
 ## Build
 
