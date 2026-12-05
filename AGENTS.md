@@ -6,7 +6,7 @@ CMinecraft is a Minecraft clone in C, built as a personal systems-programming le
 
 The goal is **pragmatic, professional C**, not an exercise in bare-bones minimalism. Use the standard library and proven third-party libraries where they earn their keep; write the parts that are the point of the project yourself.
 
-- **Allowed dependencies:** window management, input, GPU access, and OpenGL loading (currently GLFW, GLEW, and libm). Ask before adding anything outside that scope.
+- **Allowed dependencies:** window management, input, GPU access, and OpenGL loading (currently GLFW, GLEW, and libm), plus the test framework (Criterion). Ask before adding anything outside that scope.
 - **User-written:** all game logic (world/chunk data, meshing, player movement, physics, interaction, etc.) is written by the user to learn systems programming. Do not take over core gameplay implementation. Explain concepts, propose designs, review code, and scaffold build/tooling; only write gameplay code the user explicitly delegates.
 - Rendering/OS integration through libraries is expected — "from scratch" applies to game logic and the rendering pipeline the project is exploring, not to the platform layer or the C runtime.
 

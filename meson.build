@@ -6,11 +6,20 @@ cc  = meson.get_compiler('c')
 m   = cc.find_library('m', required: false)
 glfw = dependency('glfw3')
 glew = dependency('glew')
+criterion = dependency('criterion')
 
 shader_dir = join_paths(meson.current_source_dir(), 'src', 'shaders')
 add_project_arguments('-DSHADER_DIR="@0@"'.format(shader_dir), language: 'c')
 
 strict = ['-Wshadow', '-Wstrict-prototypes', '-Wmissing-prototypes', '-Wconversion']
+add_project_arguments(strict, language: 'c')
+
+# Headless logic, shared by the game and the tests. Keep GL/platform code out
+# of here so it stays linkable and testable without a window.
+cmin_core = static_library('cmin_core',
+  files('src/math/vec3.c',
+        'src/math/mat4.c'),
+  include_directories: include_directories('src'))
 
 executable('cmin',
   files('src/main.c',
@@ -18,15 +27,18 @@ executable('cmin',
         'src/platform/window.c',
         'src/renderer/shader.c',
         'src/renderer/mesh.c',
-        'src/game/camera.c',
-        'src/math/vec3.c',
-        'src/math/mat4.c'),
+        'src/game/camera.c'),
+  link_with: cmin_core,
   dependencies: [glfw, glew, m],
-  include_directories: include_directories('src'),
-  c_args: strict)
-
-test_exe = executable('test_math', files('tests/test_math.c',
-                                         'src/math/vec3.c',
-                                         'src/math/mat4.c'),
   include_directories: include_directories('src'))
-test('math', test_exe)
+
+math_tests = ['test_math', 'test_math_mat_mul']
+foreach name : math_tests
+  test_exe = executable(name,
+    'tests/math/@0@.c'.format(name),
+    link_with: cmin_core,
+    include_directories: include_directories('src'),
+    dependencies: [criterion, m])
+  test(name, test_exe, suite: 'math', protocol: 'tap',
+       args: ['--tap=/dev/stdout'])
+endforeach
