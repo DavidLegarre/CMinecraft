@@ -32,7 +32,7 @@ executable('cmin',
   dependencies: [glfw, glew, m],
   include_directories: include_directories('src'))
 
-math_tests = ['test_math', 'test_math_mat_mul']
+math_tests = ['test_math', 'test_math_mat_mul', 'test_math_mat_perspective']
 foreach name : math_tests
   test_exe = executable(name,
     'tests/math/@0@.c'.format(name),
