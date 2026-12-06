@@ -3,3 +3,8 @@
 typedef struct {
     float x, y, z;
 } Vec3;
+
+Vec3 vec3_sub(Vec3 a, Vec3 b);
+float vec3_dot(Vec3 a, Vec3 b);
+Vec3 vec3_cross(Vec3 a, Vec3 b);
+Vec3 vec3_normalize(Vec3 a);
