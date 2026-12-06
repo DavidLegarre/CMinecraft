@@ -6,49 +6,23 @@ enum { MAT4_DIM = 4 };
 
 const float FOV = 70.0f;
 Mat4 mat4_identity(void) {
-    return (Mat4){
-        .m =
-            {
-                1.0f,
-                0.0f,
-                0.0f,
-                0.0f,
-                0.0f,
-                1.0f,
-                0.0f,
-                0.0f,
-                0.0f,
-                0.0f,
-                1.0f,
-                0.0f,
-                0.0f,
-                0.0f,
-                0.0f,
-                1.0f,
-            },
-    };
-}
-
-Mat4 mat4_addition(Mat4 a, Mat4 b) {
     Mat4 result = {0};
-    for (int col = 0; col < MAT4_DIM; ++col) {
-        for (int row = 0; row < MAT4_DIM; ++row) {
-            int idx = col * MAT4_DIM + row;
-            result.m[idx] = a.m[idx] + b.m[idx];
-        }
-    }
+    result.m[0][0] = 1;
+    result.m[1][1] = 1;
+    result.m[2][2] = 1;
+    result.m[3][3] = 1;
     return result;
 }
 
 Mat4 mat4_mul(Mat4 a, Mat4 b) {
     Mat4 result = {0};
-    for (int col = 0; col < MAT4_DIM; ++col) {
-        for (int row = 0; row < MAT4_DIM; ++row) {
-            float sum = 0.0f;
-            for (int k = 0; k < MAT4_DIM; ++k) {
-                sum += a.m[k * MAT4_DIM + row] * b.m[col * MAT4_DIM + k];
+    for (int row = 0; row < MAT4_DIM; row++) {
+        for (int col = 0; col < MAT4_DIM; col++) {
+            float sum = 0;
+            for (int k = 0; k < MAT4_DIM; k++) {
+                sum += a.m[row][k] * b.m[k][col];
             }
-            result.m[col * MAT4_DIM + row] = sum;
+            result.m[row][col] = sum;
         }
     }
     return result;
@@ -63,10 +37,10 @@ Mat4 mat4_perspective(float fovy_radians, float aspect, float z_near, float z_fa
     const float f = 1.0f / tanf(fovy_radians * 0.5f);
 
     Mat4 result = {0};
-    result.m[0] = f / aspect;
-    result.m[5] = f;
-    result.m[10] = (z_far + z_near) / (z_near - z_far);
-    result.m[11] = -1.0f;
-    result.m[14] = (2.0f * z_far * z_near) / (z_near - z_far);
+    result.m[0][0] = f / aspect;
+    result.m[1][1] = f;
+    result.m[2][2] = (z_far + z_near) / (z_near - z_far);
+    result.m[2][3] = (2.0f * z_far * z_near) / (z_near - z_far);
+    result.m[3][2] = -1.0f;
     return result;
 }

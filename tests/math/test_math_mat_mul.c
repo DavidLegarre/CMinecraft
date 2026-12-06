@@ -9,26 +9,26 @@
 
 static Mat4 translation(float x, float y, float z) {
     Mat4 m = mat4_identity();
-    m.m[12] = x;
-    m.m[13] = y;
-    m.m[14] = z;
+    m.m[0][3] = x;
+    m.m[1][3] = y;
+    m.m[2][3] = z;
     return m;
 }
 
 static Mat4 scaling(float factor) {
     Mat4 m = mat4_identity();
-    m.m[0] = factor;
-    m.m[5] = factor;
-    m.m[10] = factor;
+    m.m[0][0] = factor;
+    m.m[1][1] = factor;
+    m.m[2][2] = factor;
     return m;
 }
 
 static Mat4 rotation_z_90(void) {
     Mat4 m = mat4_identity();
-    m.m[0] = 0.0f;
-    m.m[1] = 1.0f;
-    m.m[4] = -1.0f;
-    m.m[5] = 0.0f;
+    m.m[0][0] = 0.0f;
+    m.m[0][1] = -1.0f;
+    m.m[1][0] = 1.0f;
+    m.m[1][1] = 0.0f;
     return m;
 }
 
@@ -36,15 +36,17 @@ static void transform(const Mat4 *matrix, const float in[4], float out[4]) {
     for (int row = 0; row < 4; ++row) {
         out[row] = 0.0f;
         for (int col = 0; col < 4; ++col) {
-            out[row] += matrix->m[col * 4 + row] * in[col];
+            out[row] += matrix->m[row][col] * in[col];
         }
     }
 }
 
 static bool mat4_close(Mat4 a, Mat4 b) {
-    for (int i = 0; i < 16; ++i) {
-        if (fabsf(a.m[i] - b.m[i]) >= EPSILON) {
-            return false;
+    for (int row = 0; row < 4; ++row) {
+        for (int col = 0; col < 4; ++col) {
+            if (fabsf(a.m[row][col] - b.m[row][col]) >= EPSILON) {
+                return false;
+            }
         }
     }
     return true;
@@ -52,17 +54,14 @@ static bool mat4_close(Mat4 a, Mat4 b) {
 
 static void assert_vec4_close(const float a[4], const float b[4]) {
     for (int i = 0; i < 4; ++i) {
-        cr_assert_float_eq(a[i], b[i], EPSILON, "element %d: got %f, expected %f",
-                           i, a[i], b[i]);
+        cr_assert_float_eq(a[i], b[i], EPSILON, "element %d: got %f, expected %f", i, a[i], b[i]);
     }
 }
 
 Test(mat4_mul, identity_is_multiplicative_identity) {
     Mat4 a = translation(1.0f, 2.0f, 3.0f);
-    cr_assert(mat4_close(mat4_mul(mat4_identity(), a), a),
-              "I * A should equal A");
-    cr_assert(mat4_close(mat4_mul(a, mat4_identity()), a),
-              "A * I should equal A");
+    cr_assert(mat4_close(mat4_mul(mat4_identity(), a), a), "I * A should equal A");
+    cr_assert(mat4_close(mat4_mul(a, mat4_identity()), a), "A * I should equal A");
 }
 
 Test(mat4_mul, translation_lives_in_last_column) {
