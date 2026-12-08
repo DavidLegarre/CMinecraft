@@ -55,7 +55,7 @@ Mat4 mat4_look_at(Vec3 eye, Vec3 target, Vec3 up) {
     result.m[0][0] = right.x;
     result.m[0][1] = right.y;
     result.m[0][2] = right.z;
-    result.m[0][3] = -vec3_dot(right, forward);
+    result.m[0][3] = -vec3_dot(right, eye);
 
     result.m[1][0] = true_up.x;
     result.m[1][1] = true_up.y;
