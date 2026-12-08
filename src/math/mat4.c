@@ -1,4 +1,5 @@
 #include "math/mat4.h"
+#include "math/vec3.h"
 #include <assert.h>
 #include <math.h>
 
@@ -42,5 +43,30 @@ Mat4 mat4_perspective(float fovy_radians, float aspect, float z_near, float z_fa
     result.m[2][2] = (z_far + z_near) / (z_near - z_far);
     result.m[2][3] = (2.0f * z_far * z_near) / (z_near - z_far);
     result.m[3][2] = -1.0f;
+    return result;
+}
+
+Mat4 mat4_look_at(Vec3 eye, Vec3 target, Vec3 up) {
+    const Vec3 forward = vec3_normalize(vec3_sub(target, eye));
+    const Vec3 right = vec3_normalize(vec3_cross(forward, up));
+    const Vec3 true_up = vec3_cross(right, forward);
+
+    Mat4 result = {0};
+    result.m[0][0] = right.x;
+    result.m[0][1] = right.y;
+    result.m[0][2] = right.z;
+    result.m[0][3] = -vec3_dot(right, forward);
+
+    result.m[1][0] = true_up.x;
+    result.m[1][1] = true_up.y;
+    result.m[1][2] = true_up.z;
+    result.m[1][3] = -vec3_dot(true_up, eye);
+
+    result.m[2][0] = -forward.x;
+    result.m[2][1] = -forward.y;
+    result.m[2][2] = -forward.z;
+    result.m[2][3] = vec3_dot(forward, eye);
+
+    result.m[3][3] = 1.0f;
     return result;
 }
