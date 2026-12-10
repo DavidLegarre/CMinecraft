@@ -17,6 +17,9 @@ static void shutdown_glfw(GLFWwindow *handle);
 
 struct Window {
     GLFWwindow *handle;
+    double last_cursor_x;
+    double last_cursor_y;
+    bool cursor_tracked;
 };
 
 enum {
@@ -24,6 +27,8 @@ enum {
     CONTEXT_VERSION_MINOR = 6,
     DEPTH_BUFFER_BITS = 24,
 };
+
+static int glfw_key_for(Key key);
 
 Window *window_create(int width, int height, const char *title) {
     if (!init_glfw()) {
@@ -86,11 +91,66 @@ void window_framebuffer_size(const Window *window, int *width, int *height) {
     glfwGetFramebufferSize(window->handle, width, height);
 }
 
-bool window_key_down(const Window *window, int code) {
+static int glfw_key_for(Key key) {
+    switch (key) {
+    case KEY_ESCAPE:
+        return GLFW_KEY_ESCAPE;
+    case KEY_W:
+        return GLFW_KEY_W;
+    case KEY_A:
+        return GLFW_KEY_A;
+    case KEY_S:
+        return GLFW_KEY_S;
+    case KEY_D:
+        return GLFW_KEY_D;
+    case KEY_SPACE:
+        return GLFW_KEY_SPACE;
+    case KEY_LEFT_SHIFT:
+        return GLFW_KEY_LEFT_SHIFT;
+    }
+    return GLFW_KEY_UNKNOWN;
+}
+
+bool window_key_down(const Window *window, Key key) {
+    const int code = glfw_key_for(key);
     if (code == GLFW_KEY_UNKNOWN) {
         return false;
     }
     return glfwGetKey(window->handle, code) == GLFW_PRESS;
+}
+
+double window_time(void) {
+    return glfwGetTime();
+}
+
+void window_set_cursor_captured(Window *window, bool captured) {
+    glfwSetInputMode(window->handle, GLFW_CURSOR,
+                     captured ? GLFW_CURSOR_DISABLED : GLFW_CURSOR_NORMAL);
+    /* Re-capture re-centres the cursor: discard the stale sample. */
+    window->cursor_tracked = false;
+}
+
+/* Returns false on the first sample, so callers never see a jump. */
+bool window_cursor_delta(Window *window, double *dx, double *dy) {
+    double x = 0.0;
+    double y = 0.0;
+    glfwGetCursorPos(window->handle, &x, &y);
+
+    const bool had_previous = window->cursor_tracked;
+    const double previous_x = window->last_cursor_x;
+    const double previous_y = window->last_cursor_y;
+    window->last_cursor_x = x;
+    window->last_cursor_y = y;
+    window->cursor_tracked = true;
+
+    if (!had_previous) {
+        *dx = 0.0;
+        *dy = 0.0;
+        return false;
+    }
+    *dx = x - previous_x;
+    *dy = y - previous_y;
+    return true;
 }
 
 /* --- Implementation details --- */

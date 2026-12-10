@@ -48,3 +48,7 @@ Vec3 vec3_normalize(Vec3 a) {
         .z = a.z / len,
     };
 }
+
+Vec3 vec3_scale(Vec3 v, float scalar) {
+    return (Vec3){.x = v.x * scalar, .y = v.y * scalar, .z = v.z * scalar};
+}

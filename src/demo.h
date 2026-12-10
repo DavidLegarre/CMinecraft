@@ -4,13 +4,13 @@
 
 #include "math/mat4.h"
 #include "renderer/gl.h"
+#include "renderer/mesh.h"
 #include "renderer/shader.h"
 
 typedef struct {
     Shader shader;
-    GLuint vao;
-    GLuint vbo;
     GLint view_proj_location;
+    Mesh mesh;
 } Demo;
 
 /* Requires an active GL context: call after window_create. */
