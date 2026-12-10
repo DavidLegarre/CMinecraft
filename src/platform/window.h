@@ -4,13 +4,13 @@
 typedef struct Window Window;
 
 typedef enum {
-  KEY_ESCAPE,
-  KEY_W,
-  KEY_A,
-  KEY_S,
-  KEY_D,
-  KEY_SPACE,
-  KEY_LEFT_SHIFT,
+    KEY_ESCAPE,
+    KEY_W,
+    KEY_A,
+    KEY_S,
+    KEY_D,
+    KEY_SPACE,
+    KEY_LEFT_SHIFT,
 } Key;
 
 Window *window_create(int width, int height, const char *title);
@@ -22,4 +22,8 @@ void window_poll_events(void);
 void window_swap_buffers(Window *window);
 
 void window_framebuffer_size(const Window *window, int *width, int *height);
-bool window_key_down(const Window *window, int code);
+bool window_key_down(const Window *window, Key key);
+
+double window_time(void);
+bool window_cursor_delta(Window *window, double *dx, double *dy);
+void window_set_cursor_captured(Window *window, bool captured);

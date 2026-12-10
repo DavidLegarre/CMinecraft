@@ -15,8 +15,7 @@ run: build
 	$(BUILD_DIR)/cmin
 
 test: $(BUILD_DIR)/build.ninja
-	$(MESON) compile -C $(BUILD_DIR) test_math
-	$(MESON) test -C $(BUILD_DIR)
+	$(MESON) test -C $(BUILD_DIR) --print-errorlogs
 
 clean:
 	rm -rf $(BUILD_DIR)
