@@ -1,11 +1,22 @@
 #include "demo.h"
 #include "math/mat4.h"
+#include <stdio.h>
 
-bool demo_init(Demo *demo) {
+bool demo_init(Demo *demo, const char *shader_dir) {
     demo->shader.program = 0;
     demo->mesh = (Mesh){0}; /* demo_destroy stays safe on early failure */
 
-    if (!shader_init(&demo->shader, SHADER_DIR "/cube.vert", SHADER_DIR "/cube.frag")) {
+    char vert_path[512];
+    char frag_path[512];
+    if (snprintf(vert_path, sizeof vert_path, "%s/cube.vert", shader_dir) >=
+            (int)sizeof vert_path ||
+        snprintf(frag_path, sizeof frag_path, "%s/cube.frag", shader_dir) >=
+            (int)sizeof frag_path) {
+        fprintf(stderr, "demo: shader path too long\n");
+        return false;
+    }
+
+    if (!shader_init(&demo->shader, vert_path, frag_path)) {
         return false;
     }
 

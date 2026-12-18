@@ -27,3 +27,4 @@ bool window_key_down(const Window *window, Key key);
 double window_time(void);
 bool window_cursor_delta(Window *window, double *dx, double *dy);
 void window_set_cursor_captured(Window *window, bool captured);
+void window_wait_events(void);

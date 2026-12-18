@@ -14,6 +14,6 @@ typedef struct {
 } Demo;
 
 /* Requires an active GL context: call after window_create. */
-bool demo_init(Demo *demo);
+bool demo_init(Demo *demo, const char *shader_dir);
 void demo_draw(const Demo *demo, Mat4 view_proj);
 void demo_destroy(Demo *demo);

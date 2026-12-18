@@ -40,13 +40,11 @@ Vec3 vec3_cross(Vec3 a, Vec3 b) {
 }
 
 Vec3 vec3_normalize(Vec3 a) {
-    const float len = sqrtf(vec3_dot(a, a));
-    assert(len > 0.0f);
-    return (Vec3){
-        .x = a.x / len,
-        .y = a.y / len,
-        .z = a.z / len,
-    };
+    const float len_sq = vec3_dot(a, a);
+    if (len_sq < 1e-12f) {
+        return (Vec3){0}; /* length ~0 has no direction */
+    }
+    return vec3_scale(a, 1.0f / sqrtf(len_sq));
 }
 
 Vec3 vec3_scale(Vec3 v, float scalar) {

@@ -3,8 +3,10 @@
 #include <stdint.h>
 
 bool mesh_init_cube(Mesh *mesh) {
+    *mesh = (Mesh){0};
     Vertex vertices[24];
     uint32_t indices[36];
+
     for (size_t face = 0; face < 6; ++face) {
         const FaceBasis basis = face_bases[face];
 
@@ -40,34 +42,35 @@ bool mesh_init_cube(Mesh *mesh) {
         indices[index_base + 3] = (uint32_t)(vertex_base + 0);
         indices[index_base + 4] = (uint32_t)(vertex_base + 2);
         indices[index_base + 5] = (uint32_t)(vertex_base + 3);
-        mesh->index_count = (GLsizei)(sizeof indices / sizeof indices[0]);
-
-        glGenVertexArrays(1, &mesh->vao);
-        glGenBuffers(1, &mesh->vbo);
-        glGenBuffers(1, &mesh->ebo);
-        if (mesh->vao == 0 || mesh->vbo == 0 || mesh->ebo == 0) {
-            mesh_destroy(mesh);
-            return false;
-        }
-
-        glBindVertexArray(mesh->vao);
-
-        glBindBuffer(GL_ARRAY_BUFFER, mesh->vbo);
-        glBufferData(GL_ARRAY_BUFFER, (GLsizeiptr)sizeof vertices, vertices, GL_STATIC_DRAW);
-
-        /* Bound while the VAO is bound: the VAO records this binding. */
-        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh->ebo);
-        glBufferData(GL_ELEMENT_ARRAY_BUFFER, (GLsizeiptr)sizeof indices, indices, GL_STATIC_DRAW);
-
-        const GLsizei stride = (GLsizei)sizeof(Vertex);
-        glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, stride, (const void *)offsetof(Vertex, x));
-        glEnableVertexAttribArray(0);
-        glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, stride, (const void *)offsetof(Vertex, nx));
-        glEnableVertexAttribArray(1);
-
-        glBindVertexArray(0);
-        glBindBuffer(GL_ARRAY_BUFFER, 0);
     }
+    mesh->index_count = (GLsizei)(sizeof indices / sizeof indices[0]);
+
+    glGenVertexArrays(1, &mesh->vao);
+    glGenBuffers(1, &mesh->vbo);
+    glGenBuffers(1, &mesh->ebo);
+
+    if (mesh->vao == 0 || mesh->vbo == 0 || mesh->ebo == 0) {
+        mesh_destroy(mesh);
+        return false;
+    }
+
+    glBindVertexArray(mesh->vao);
+
+    glBindBuffer(GL_ARRAY_BUFFER, mesh->vbo);
+    glBufferData(GL_ARRAY_BUFFER, (GLsizeiptr)sizeof vertices, vertices, GL_STATIC_DRAW);
+
+    /* Bound while the VAO is bound: the VAO records this binding. */
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh->ebo);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, (GLsizeiptr)sizeof indices, indices, GL_STATIC_DRAW);
+
+    const GLsizei stride = (GLsizei)sizeof(Vertex);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, stride, (const void *)offsetof(Vertex, x));
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, stride, (const void *)offsetof(Vertex, nx));
+    glEnableVertexAttribArray(1);
+
+    glBindVertexArray(0);
+    glBindBuffer(GL_ARRAY_BUFFER, 0);
     return true;
 }
 

@@ -2,6 +2,7 @@
 #include "game/camera.h"
 #include "platform/window.h"
 #include "renderer/gl.h"
+#include <stdlib.h> /* getenv */
 
 #include <math.h>
 
@@ -10,6 +11,10 @@ static const float MOVE_SPEED = 4.0f;          /* world units per second */
 static const float MOUSE_SENSITIVITY = 0.002f; /* radians per pixel */
 static const float MAX_DELTA_TIME = 0.1f;      /* seconds */
 
+static const char *shader_dir(void) {
+    const char *env = getenv("CMIN_SHADER_DIR");
+    return (env != NULL && env[0] != '\0') ? env : SHADER_DIR;
+}
 int main(void) {
     Window *w = window_create(1280, 720, "CMinecraft");
     if (w == NULL) {
@@ -19,7 +24,7 @@ int main(void) {
     glEnable(GL_DEPTH_TEST);
 
     Demo demo;
-    if (!demo_init(&demo)) {
+    if (!demo_init(&demo, shader_dir())) {
         window_destroy(w);
         return 1;
     }
@@ -76,6 +81,9 @@ int main(void) {
         int fbw = 0;
         int fbh = 0;
         window_framebuffer_size(w, &fbw, &fbh);
+        if (fbw <= 0 || fbh <= 0) {
+            window_wait_events();
+        }
         const float aspect = (float)fbw / (float)fbh;
 
         const Mat4 projection = mat4_perspective(FOV_Y, aspect, 0.1f, 100.0f);

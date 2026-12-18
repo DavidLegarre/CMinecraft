@@ -209,3 +209,7 @@ static void shutdown_glfw(GLFWwindow *handle) {
     }
     glfwTerminate();
 }
+
+void window_wait_events(void) {
+    glfwWaitEvents();
+}
