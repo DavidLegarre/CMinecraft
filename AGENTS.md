@@ -47,7 +47,7 @@ The `Makefile` is a thin wrapper around Meson: `make` builds the `cmin` target, 
 - `src/renderer/` — OpenGL setup, shaders, meshes.
 - `src/game/` — game state, player, camera, world.
 - `src/math/` — vectors, matrices, and related math.
-- `src/shaders/` — GLSL sources (path is passed as `SHADER_DIR`).
+- `src/shaders/` — GLSL sources (resolved at runtime; `CMIN_SHADER_DIR` overrides, installed to `share/cminecraft/shaders`).
 - `tests/` — unit tests, run with `meson test -C build`.
 
 ## Current state

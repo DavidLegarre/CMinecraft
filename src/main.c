@@ -1,8 +1,9 @@
 #include "demo.h"
 #include "game/camera.h"
+#include "platform/asset.h"
 #include "platform/window.h"
 #include "renderer/gl.h"
-#include <stdlib.h> /* getenv */
+#include <stdio.h>
 
 #include <math.h>
 
@@ -11,11 +12,13 @@ static const float MOVE_SPEED = 4.0f;          /* world units per second */
 static const float MOUSE_SENSITIVITY = 0.002f; /* radians per pixel */
 static const float MAX_DELTA_TIME = 0.1f;      /* seconds */
 
-static const char *shader_dir(void) {
-    const char *env = getenv("CMIN_SHADER_DIR");
-    return (env != NULL && env[0] != '\0') ? env : SHADER_DIR;
-}
 int main(void) {
+    char shader_path[4096];
+    if (!asset_find_shader_dir(shader_path, sizeof shader_path)) {
+        fprintf(stderr, "main: shader directory not found; set CMIN_SHADER_DIR\n");
+        return 1;
+    }
+
     Window *w = window_create(1280, 720, "CMinecraft");
     if (w == NULL) {
         return 1;
@@ -24,7 +27,7 @@ int main(void) {
     glEnable(GL_DEPTH_TEST);
 
     Demo demo;
-    if (!demo_init(&demo, shader_dir())) {
+    if (!demo_init(&demo, shader_path)) {
         window_destroy(w);
         return 1;
     }

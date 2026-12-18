@@ -8,9 +8,6 @@ glfw = dependency('glfw3')
 glew = dependency('glew')
 criterion = dependency('criterion')
 
-shader_dir = join_paths(meson.current_source_dir(), 'src', 'shaders')
-add_project_arguments('-DSHADER_DIR="@0@"'.format(shader_dir), language: 'c')
-
 strict = ['-Wshadow', '-Wstrict-prototypes', '-Wmissing-prototypes', '-Wconversion']
 add_project_arguments(strict, language: 'c')
 
@@ -24,13 +21,19 @@ cmin_core = static_library('cmin_core',
 executable('cmin',
   files('src/main.c',
         'src/demo.c',
+        'src/platform/asset.c',
         'src/platform/window.c',
         'src/renderer/shader.c',
         'src/renderer/mesh.c',
         'src/game/camera.c'),
   link_with: cmin_core,
   dependencies: [glfw, glew, m],
-  include_directories: include_directories('src'))
+  include_directories: include_directories('src'),
+  install: true)
+
+install_data(
+  files('src/shaders/cube.vert', 'src/shaders/cube.frag'),
+  install_dir: join_paths(get_option('datadir'), 'cminecraft', 'shaders'))
 
 math_tests = ['test_math', 'test_math_mat_mul', 'test_math_mat_perspective', 'test_math_vec3']
 foreach name : math_tests
