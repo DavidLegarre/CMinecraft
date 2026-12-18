@@ -83,6 +83,7 @@ int main(void) {
         window_framebuffer_size(w, &fbw, &fbh);
         if (fbw <= 0 || fbh <= 0) {
             window_wait_events();
+            continue;
         }
         const float aspect = (float)fbw / (float)fbh;
 
